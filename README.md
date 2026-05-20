@@ -19,7 +19,7 @@ single-agent loop
 
 ## Current Progress
 
-Current stage: Week 2, agentic RAG.
+Current stage: Week 3, coding agent mini.
 
 Completed:
 
@@ -73,6 +73,15 @@ Completed:
     verifier failure, repaired answer, and final grounded response.
   - Added tests for no citation, missing citation, valid citation, and verifier
     tool output.
+- 3.1 restricted workspace and file tools
+  - Implemented `Workspace` with root-boundary path resolution.
+  - Blocks path traversal such as `../secret.txt`.
+  - Added `list_files`, `read_file`, `write_file`, and `search_code` tools.
+  - `search_code` uses simple substring matching and returns structured match
+    objects.
+  - Added tests for read/write, blocked root escape, search matches, and empty
+    search results.
+  - Updated `examples/03_coding_agent.py` to demonstrate the file tools.
 
 Verified:
 
@@ -82,10 +91,12 @@ pytest tests/test_runtime.py -q
 pytest tests/test_agent_loop.py -q
 pytest tests/test_openai_llm.py -q
 pytest tests/test_agentic_rag.py -q
+pytest tests/test_coding_agent.py -q
 python examples/00_tool_registry.py
 python examples/01_message_trace.py
 python examples/01_minimal_agent.py
 python examples/02_agentic_rag.py
+python examples/03_coding_agent.py
 ```
 
 To run the real OpenAI example:
@@ -99,4 +110,4 @@ python examples/01b_real_llm_agent.py
 
 Next:
 
-- 2.4 retry loop / verifier-driven answer repair.
+- 3.2 safe run_shell.
